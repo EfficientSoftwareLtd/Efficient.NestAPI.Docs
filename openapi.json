@@ -2422,6 +2422,37 @@
         }
       ]
     },
+    "/account/terms": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "operationId": "GetAccountTerms",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountTermsStatus"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Accept"
+        }
+      ]
+    },
     "/account/billing-user/invitations": {
       "post": {
         "tags": [
@@ -2633,6 +2664,57 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CheckoutTransaction"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Accept"
+        }
+      ]
+    },
+    "/account/terms/accept": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "operationId": "AcceptTerms",
+        "parameters": [
+          {
+            "name": "TermsDocumentId",
+            "in": "query",
+            "x-nullable": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptTerms"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountTermsStatus"
                 }
               }
             }
@@ -2953,6 +3035,94 @@
             "Bearer": []
           }
         ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Accept"
+        }
+      ]
+    },
+    "/public/terms/current": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "operationId": "GetCurrentTermsPage",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Accept"
+        }
+      ]
+    },
+    "/public/terms/{IdOrVersion}": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "operationId": "GetTermsPage",
+        "parameters": [
+          {
+            "name": "IdOrVersion",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Accept"
+        }
+      ]
+    },
+    "/public/privacy/current": {
+      "get": {
+        "tags": [
+          "public"
+        ],
+        "operationId": "GetCurrentPrivacyPage",
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
       },
       "parameters": [
         {
@@ -5854,6 +6024,18 @@
         "description": "InvoiceRequestDetails",
         "type": "object"
       },
+      "AcceptTerms": {
+        "title": "AcceptTerms",
+        "properties": {
+          "TermsDocumentId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": false
+          }
+        },
+        "description": "AcceptTerms",
+        "type": "object"
+      },
       "AcceptAccountInvitation": {
         "title": "AcceptAccountInvitation",
         "properties": {
@@ -6303,40 +6485,6 @@
         "description": "NestingAccountBalance",
         "type": "object"
       },
-      "PublicUserProfile": {
-        "title": "PublicUserProfile",
-        "properties": {
-          "RequiresPayment": {
-            "type": "boolean",
-            "nullable": false
-          },
-          "FirstName": {
-            "type": "string"
-          },
-          "LastName": {
-            "type": "string"
-          },
-          "Locked": {
-            "type": "boolean",
-            "nullable": false
-          },
-          "LockedDate": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "LastAttemptedLoginDate": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "NestCount": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          }
-        },
-        "description": "PublicUserProfile",
-        "type": "object"
-      },
       "UserSubscriptionStatus": {
         "title": "UserSubscriptionStatus",
         "properties": {
@@ -6405,6 +6553,40 @@
           }
         },
         "description": "RemoveMemberResponse",
+        "type": "object"
+      },
+      "PublicUserProfile": {
+        "title": "PublicUserProfile",
+        "properties": {
+          "RequiresPayment": {
+            "type": "boolean",
+            "nullable": false
+          },
+          "FirstName": {
+            "type": "string"
+          },
+          "LastName": {
+            "type": "string"
+          },
+          "Locked": {
+            "type": "boolean",
+            "nullable": false
+          },
+          "LockedDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "LastAttemptedLoginDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "NestCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": false
+          }
+        },
+        "description": "PublicUserProfile",
         "type": "object"
       },
       "NestingStatusResponse": {
@@ -7045,6 +7227,9 @@
           },
           "CheckoutRequest": {
             "$ref": "#/components/schemas/CheckoutRequestInfo"
+          },
+          "Terms": {
+            "$ref": "#/components/schemas/AccountTermsStatus"
           }
         },
         "description": "MyAccountMembership",
@@ -7151,6 +7336,84 @@
           }
         },
         "description": "CheckoutRequestInfo",
+        "type": "object"
+      },
+      "AccountTermsStatus": {
+        "title": "AccountTermsStatus",
+        "properties": {
+          "TermsStatus": {
+            "type": "string",
+            "default": "NotAccepted",
+            "enum": [
+              "NotAccepted",
+              "Current",
+              "UpdateAvailable",
+              "Overdue"
+            ]
+          },
+          "Blocked": {
+            "type": "boolean",
+            "nullable": false
+          },
+          "Accepted": {
+            "$ref": "#/components/schemas/AcceptedTerms"
+          },
+          "Current": {
+            "$ref": "#/components/schemas/TermsVersionInfo"
+          },
+          "Pending": {
+            "$ref": "#/components/schemas/TermsVersionInfo"
+          }
+        },
+        "description": "AccountTermsStatus",
+        "type": "object"
+      },
+      "AcceptedTerms": {
+        "title": "AcceptedTerms",
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": false
+          },
+          "Version": {
+            "type": "string"
+          },
+          "AcceptedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": false
+          }
+        },
+        "description": "AcceptedTerms",
+        "type": "object"
+      },
+      "TermsVersionInfo": {
+        "title": "TermsVersionInfo",
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": false
+          },
+          "Version": {
+            "type": "string"
+          },
+          "PublishedDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": false
+          },
+          "EffectiveDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": false
+          },
+          "Url": {
+            "type": "string"
+          }
+        },
+        "description": "TermsVersionInfo",
         "type": "object"
       },
       "AccountMembersResponse": {
