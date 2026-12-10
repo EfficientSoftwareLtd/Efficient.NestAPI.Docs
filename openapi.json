@@ -1747,12 +1747,12 @@
           {
             "name": "WebHookUri",
             "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/Uri",
-              "type": "string"
-            },
             "description": "The URL the generated export is `POST`ed to when it is ready. Required — without it the export has nowhere to be delivered.",
-            "required": true
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
           }
         ],
         "responses": {
@@ -1851,12 +1851,12 @@
           {
             "name": "WebHookUri",
             "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/Uri",
-              "type": "string"
-            },
             "description": "The URL the generated export is `POST`ed to when it is ready. Required, and must be an absolute HTTPS URL — without it the export has nowhere to be delivered.",
-            "required": true
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
           }
         ],
         "requestBody": {
@@ -1937,7 +1937,7 @@
         ],
         "summary": "Generate a production export for a completed nest (accepts a body)",
         "description": "The same operation as `GET /v1/nesting/export`, but accepting a request **body**. Use POST for a `Runtime` export, where you supply the render settings on the call itself via `ReportSourceRenderingSettings`. For every other `ResponseType` the GET and POST forms behave identically.",
-        "operationId": "GenerateNestApiExport",
+        "operationId": "GenerateNestApiExportPost",
         "parameters": [
           {
             "name": "RequestId",
@@ -1981,12 +1981,12 @@
           {
             "name": "WebHookUri",
             "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/Uri",
-              "type": "string"
-            },
             "description": "The URL the generated export is `POST`ed to when it is ready. Required, and must be an absolute HTTPS URL — without it the export has nowhere to be delivered.",
-            "required": true
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            }
           }
         ],
         "requestBody": {
@@ -3644,7 +3644,8 @@
             "$ref": "#/components/schemas/ParametricNestingRequest"
           },
           "ResultsWebhookUri": {
-            "$ref": "#/components/schemas/Uri"
+            "type": "string",
+            "format": "uri"
           },
           "AutomaticallyStartNesting": {
             "type": "boolean",
@@ -4518,12 +4519,6 @@
         "description": "Settings controlling how the individual part geometry is exported (a PartsExport).",
         "type": "object"
       },
-      "Uri": {
-        "title": "Uri",
-        "properties": {},
-        "description": "Uri",
-        "type": "object"
-      },
       "EncodedGeometryNestingRequest": {
         "title": "EncodedGeometryNestingRequest",
         "required": [
@@ -4534,7 +4529,8 @@
             "$ref": "#/components/schemas/GeometryNestingRequest"
           },
           "ResultsWebhookUri": {
-            "$ref": "#/components/schemas/Uri"
+            "type": "string",
+            "format": "uri"
           },
           "AutomaticallyStartNesting": {
             "type": "boolean",
@@ -4735,7 +4731,8 @@
             "type": "string"
           },
           "ResultsWebhookUri": {
-            "$ref": "#/components/schemas/Uri"
+            "type": "string",
+            "format": "uri"
           }
         },
         "description": "Submit a nesting request from a MyNesting XML document. Async: returns a RequestId; the result is delivered to your ResultsWebhookUri.",
@@ -4751,7 +4748,8 @@
             "$ref": "#/components/schemas/QuoteNestingRequest_QuotePart_QuoteSheet_"
           },
           "ResultsWebhookUri": {
-            "$ref": "#/components/schemas/Uri"
+            "type": "string",
+            "format": "uri"
           },
           "AutomaticallyStartNesting": {
             "type": "boolean",
@@ -5123,7 +5121,8 @@
             "$ref": "#/components/schemas/QuoteNestingRequest_Base64QuotePart_Base64QuoteSheet_"
           },
           "ResultsWebhookUri": {
-            "$ref": "#/components/schemas/Uri"
+            "type": "string",
+            "format": "uri"
           },
           "AutomaticallyStartNesting": {
             "type": "boolean",
@@ -5522,7 +5521,8 @@
             "$ref": "#/components/schemas/Nesting1DRequest"
           },
           "ResultsWebhookUri": {
-            "$ref": "#/components/schemas/Uri"
+            "type": "string",
+            "format": "uri"
           },
           "AutomaticallyStartNesting": {
             "type": "boolean",
@@ -5638,7 +5638,8 @@
             "$ref": "#/components/schemas/Base64NestingRequest"
           },
           "ResultsWebhookUri": {
-            "$ref": "#/components/schemas/Uri"
+            "type": "string",
+            "format": "uri"
           },
           "AutomaticallyStartNesting": {
             "type": "boolean",
