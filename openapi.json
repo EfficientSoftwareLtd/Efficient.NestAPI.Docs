@@ -2422,37 +2422,6 @@
         }
       ]
     },
-    "/account/terms": {
-      "get": {
-        "tags": [
-          "account"
-        ],
-        "operationId": "GetAccountTerms",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AccountTermsStatus"
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false,
-        "security": [
-          {
-            "Bearer": []
-          }
-        ]
-      },
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/Accept"
-        }
-      ]
-    },
     "/account/billing-user/invitations": {
       "post": {
         "tags": [
@@ -2664,57 +2633,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CheckoutTransaction"
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false,
-        "security": [
-          {
-            "Bearer": []
-          }
-        ]
-      },
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/Accept"
-        }
-      ]
-    },
-    "/account/terms/accept": {
-      "post": {
-        "tags": [
-          "account"
-        ],
-        "operationId": "AcceptTerms",
-        "parameters": [
-          {
-            "name": "TermsDocumentId",
-            "in": "query",
-            "x-nullable": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AcceptTerms"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AccountTermsStatus"
                 }
               }
             }
@@ -3042,94 +2960,6 @@
         }
       ]
     },
-    "/public/terms/current": {
-      "get": {
-        "tags": [
-          "public"
-        ],
-        "operationId": "GetCurrentTermsPage",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Object"
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      },
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/Accept"
-        }
-      ]
-    },
-    "/public/terms/{IdOrVersion}": {
-      "get": {
-        "tags": [
-          "public"
-        ],
-        "operationId": "GetTermsPage",
-        "parameters": [
-          {
-            "name": "IdOrVersion",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Object"
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      },
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/Accept"
-        }
-      ]
-    },
-    "/public/privacy/current": {
-      "get": {
-        "tags": [
-          "public"
-        ],
-        "operationId": "GetCurrentPrivacyPage",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Object"
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      },
-      "parameters": [
-        {
-          "$ref": "#/components/parameters/Accept"
-        }
-      ]
-    },
     "/usage/fairness": {
       "get": {
         "tags": [
@@ -3398,12 +3228,15 @@
     },
     {
       "name": "subscriptionstatus"
+    },
+    {
+      "name": "terms"
     }
   ],
   "servers": [
     {
-      "description": "Staging",
-      "url": "https://dev.api.nestapi.com"
+      "url": "https://dev.api.nestapi.com",
+      "description": "Staging"
     }
   ],
   "components": {
@@ -6023,18 +5856,6 @@
           }
         },
         "description": "InvoiceRequestDetails",
-        "type": "object"
-      },
-      "AcceptTerms": {
-        "title": "AcceptTerms",
-        "properties": {
-          "TermsDocumentId": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          }
-        },
-        "description": "AcceptTerms",
         "type": "object"
       },
       "AcceptAccountInvitation": {
