@@ -3013,6 +3013,80 @@
         }
       ]
     },
+    "/usage/nests": {
+      "get": {
+        "tags": [
+          "usage"
+        ],
+        "summary": "Nesting usage for the account, broken down by API key",
+        "description": "Admin only (an Admin API key or the account's Administrator login). Counts the nests the account submitted in the chosen period, in total and per API key. A key that was regenerated shows as one row, labelled from its current key. Nests submitted before keys were tracked on each nest are not counted, so the per-key rows always add up to the totals.",
+        "operationId": "GetNestUsage",
+        "parameters": [
+          {
+            "name": "Period",
+            "in": "query",
+            "description": "The reporting period: thisMonth, lastMonth, last7Days, last30Days or last90Days. Required.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The account's nesting usage for the period.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NestUsageResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Period is missing or not one of the supported values.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NestUsageResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key or login is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NestUsageResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller is not an Admin key or the account's Administrator.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NestUsageResponse"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false,
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Accept"
+        }
+      ]
+    },
     "/v1/nesting/export/cached": {
       "get": {
         "tags": [
@@ -3231,12 +3305,16 @@
     },
     {
       "name": "terms"
+    },
+    {
+      "name": "usage",
+      "description": "Nesting usage for the account, by API key (requires an Admin API key or the Administrator login)"
     }
   ],
   "servers": [
     {
-      "url": "https://dev.api.nestapi.com",
-      "description": "Staging"
+      "description": "Staging",
+      "url": "https://dev.api.nestapi.com"
     }
   ],
   "components": {
@@ -6259,6 +6337,122 @@
           }
         },
         "description": "KeyFairnessWeightResponse",
+        "type": "object"
+      },
+      "NestUsageResponse": {
+        "title": "NestUsageResponse",
+        "properties": {
+          "Period": {
+            "description": "The period reported on.",
+            "type": "string",
+            "default": "ThisMonth",
+            "enum": [
+              "ThisMonth",
+              "LastMonth",
+              "Last7Days",
+              "Last30Days",
+              "Last90Days"
+            ]
+          },
+          "From": {
+            "description": "Start of the period (UTC, inclusive), as the server resolved it.",
+            "type": "string",
+            "format": "date-time",
+            "nullable": false
+          },
+          "To": {
+            "description": "End of the period (UTC, exclusive), as the server resolved it.",
+            "type": "string",
+            "format": "date-time",
+            "nullable": false
+          },
+          "Totals": {
+            "$ref": "#/components/schemas/NestUsageTotals"
+          },
+          "Keys": {
+            "description": "One row per API key that submitted nests in the period, including keys since cancelled or expired.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NestKeyUsage"
+            }
+          }
+        },
+        "description": "NestUsageResponse",
+        "type": "object"
+      },
+      "NestUsageTotals": {
+        "title": "NestUsageTotals",
+        "properties": {
+          "NestCount": {
+            "description": "Nests submitted in the period, including any still running.",
+            "type": "integer",
+            "format": "int32",
+            "nullable": false
+          },
+          "Succeeded": {
+            "description": "Nests that completed.",
+            "type": "integer",
+            "format": "int32",
+            "nullable": false
+          },
+          "Failed": {
+            "description": "Nests that failed, including nests cancelled before they started and nests that never got a slot.",
+            "type": "integer",
+            "format": "int32",
+            "nullable": false
+          },
+          "NestingSeconds": {
+            "description": "Requested run time, in seconds, of the nests that completed. Failed and cancelled nests are not counted. This is not the minutes charged.",
+            "type": "integer",
+            "format": "int64",
+            "nullable": false
+          }
+        },
+        "description": "NestUsageTotals",
+        "type": "object"
+      },
+      "NestKeyUsage": {
+        "title": "NestKeyUsage",
+        "properties": {
+          "ApiKeyId": {
+            "description": "The key's current id. (The internal lineage id is never exposed.)",
+            "type": "string"
+          },
+          "ClientRef": {
+            "description": "Your own label for the key (the Reference given when it was created), or empty when it has none.",
+            "type": "string"
+          },
+          "IsActive": {
+            "description": "False when the key has since been cancelled or has expired. Its nests still count in the totals.",
+            "type": "boolean",
+            "nullable": false
+          },
+          "NestCount": {
+            "description": "Nests submitted in the period with this key, including any still running.",
+            "type": "integer",
+            "format": "int32",
+            "nullable": false
+          },
+          "Succeeded": {
+            "description": "Nests that completed.",
+            "type": "integer",
+            "format": "int32",
+            "nullable": false
+          },
+          "Failed": {
+            "description": "Nests that failed, including nests cancelled before they started and nests that never got a slot.",
+            "type": "integer",
+            "format": "int32",
+            "nullable": false
+          },
+          "NestingSeconds": {
+            "description": "Requested run time, in seconds, of the nests that completed.",
+            "type": "integer",
+            "format": "int64",
+            "nullable": false
+          }
+        },
+        "description": "NestKeyUsage",
         "type": "object"
       },
       "NestingAccountBalance": {
