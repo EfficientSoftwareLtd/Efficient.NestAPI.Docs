@@ -6345,13 +6345,13 @@
           "Period": {
             "description": "The period reported on.",
             "type": "string",
-            "default": "ThisMonth",
+            "default": "thisMonth",
             "enum": [
-              "ThisMonth",
-              "LastMonth",
-              "Last7Days",
-              "Last30Days",
-              "Last90Days"
+              "thisMonth",
+              "lastMonth",
+              "last7Days",
+              "last30Days",
+              "last90Days"
             ]
           },
           "From": {
